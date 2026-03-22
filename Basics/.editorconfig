@@ -1,0 +1,74 @@
+# Поиск настроек останавливается на этом файле
+root = true
+
+# Настройки для всех файлов
+[*]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+charset = utf-8
+end_of_line = lf
+
+# Настройки для C# (.cs)
+[*.cs]
+
+#### 1. Правила именования (Naming Conventions) ####
+
+# Приватные поля: _camelCase
+dotnet_naming_rule.private_fields_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_with_underscore.style = prefix_underscore
+dotnet_naming_rule.private_fields_with_underscore.severity = suggestion
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.prefix_underscore.capitalization = camel_case
+dotnet_naming_style.prefix_underscore.required_prefix = _
+
+# Интерфейсы: IPascalCase
+dotnet_naming_rule.interfaces_start_with_i.symbols = interface_symbols
+dotnet_naming_rule.interfaces_start_with_i.style = i_prefix_style
+dotnet_naming_rule.interfaces_start_with_i.severity = suggestion
+
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.i_prefix_style.required_prefix = I
+dotnet_naming_style.i_prefix_style.capitalization = pascal_case
+
+#### 2. Предпочтения языка (Language Keywords) ####
+
+# Использовать var, когда тип очевиден (new, cast)
+csharp_style_var_when_type_is_apparent = true:suggestion
+# Использовать явный тип для простых типов (int, string)
+csharp_style_var_for_built_in_types = false:suggestion
+
+# Использовать file-scoped namespaces (C# 10+)
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Упрощение объектов (new() вместо new MyClass())
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+#### 3. Форматирование (Formatting) ####
+
+# Фигурные скобки всегда на новой строке (стиль Allman)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Пробелы
+csharp_space_after_comma = true
+csharp_space_around_binary_operators = before_and_after
+
+#### 4. Правила Roslyn (Анализаторы) ####
+
+# Удалять неиспользуемые using
+dotnet_diagnostic.IDE0005.severity = warning
+# Добавлять модификатор readonly, где это возможно
+dotnet_diagnostic.IDE0044.severity = suggestion
+
+dotnet_style_allow_multiple_blank_lines_experimental = true
+dotnet_style_allow_statement_immediately_after_block_experimental = true
+
+# Настройки для XML и JSON
+[*.{json,xml,yml}]
+indent_size = 2
