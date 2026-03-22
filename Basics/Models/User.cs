@@ -2,24 +2,11 @@ namespace Basics_0.Models;
 
 public class User
 {
-    public int id;
-    public string Name;
-    private string _email;
+    private const int _id = 0;
+    private const string _name = "Unknown";
+    private string _email = "";
 
-    public User()
-    {
-        id = 0;
-        Name = "Unknown";
-        _email = "";
-    }
+    public string GetInfo() => $"User: {_name}, ID: {_id}, Email: {_email}";
 
-    public string GetInfo()
-    {
-        return $"User: {Name}, ID: {id}";
-    }
-
-    public void SetEmail(string email)
-    {
-        _email = email;
-    }
+    public void SetEmail(string email) => _email = email;
 }
